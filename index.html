@@ -1,0 +1,156 @@
+<!DOCTYPE html> <!-- 声明文档类型为 HTML5 -->
+<html lang="zh-CN"> <!-- 根元素，设置页面语言为简体中文 -->
+<head> <!-- 文档头部开始 -->
+  <meta charset="UTF-8"> <!-- 设置字符编码为 UTF-8，防止中文乱码 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 让页面在手机端也能自适应宽度 -->
+  <title>我的个人主页</title> <!-- 浏览器标签栏显示的标题文字 -->
+  <style> /* 内嵌 CSS 样式开始 */
+    body { /* 整个页面的基础样式 */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; /* 设置默认字体族，保证不同系统都有合适字体 */
+      margin: 0; /* 去掉浏览器默认的外边距 */
+      padding: 0; /* 去掉浏览器默认的内边距 */
+      background-color: #f5f5f5; /* 设置页面背景为浅灰色 */
+      color: #333; /* 设置文字为深灰色，阅读更舒服 */
+    } /* body 样式结束 */
+
+    .container { /* 页面主体内容的容器样式 */
+      max-width: 900px; /* 设置内容最大宽度为 900 像素，防止超宽不便阅读 */
+      margin: 0 auto; /* 左右自动外边距，让内容居中 */
+      padding: 20px; /* 给内容四周留 20 像素内边距 */
+    } /* .container 样式结束 */
+
+    .header { /* 页眉区域样式 */
+      text-align: center; /* 文本居中对齐 */
+      padding: 40px 20px; /* 上下留 40 像素间距，左右 20 像素 */
+      background-color: #222; /* 页眉背景颜色为深色 */
+      color: #fff; /* 页眉内文字颜色为白色 */
+      border-radius: 0 0 12px 12px; /* 让页眉底部两个角变圆 */
+    } /* .header 样式结束 */
+
+    .header h1 { /* 页眉中的主标题样式 */
+      margin: 0; /* 去掉默认外边距 */
+      font-size: 2.2rem; /* 设置标题字体大小 */
+    } /* .header h1 样式结束 */
+
+    .header p { /* 页眉中的简介文字样式 */
+      margin-top: 10px; /* 顶部留 10 像素外边距 */
+      font-size: 1rem; /* 设置字体大小为普通大小 */
+      opacity: 0.9; /* 稍微降低不透明度，让颜色柔和一点 */
+    } /* .header p 样式结束 */
+
+    .section { /* 页面中每一个内容区块的通用样式 */
+      background-color: #fff; /* 区块背景为白色 */
+      margin-top: 20px; /* 区块顶部外边距为 20 像素 */
+      padding: 20px; /* 区块内部四周留 20 像素 */
+      border-radius: 12px; /* 设置圆角为 12 像素 */
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); /* 添加轻微阴影，让卡片有浮起的感觉 */
+    } /* .section 样式结束 */
+
+    .section h2 { /* 每个区块标题的样式 */
+      margin-top: 0; /* 顶部外边距设为 0，和卡片上边贴近 */
+      font-size: 1.4rem; /* 设置标题字体大小 */
+      border-left: 4px solid #007acc; /* 在标题左边加一条蓝色竖线 */
+      padding-left: 10px; /* 标题文字和蓝色竖线之间留 10 像素间距 */
+    } /* .section h2 样式结束 */
+
+    .skills-list { /* 技能列表的样式 */
+      list-style: none; /* 去掉默认的列表小圆点 */
+      padding-left: 0; /* 去掉左侧内边距 */
+    } /* .skills-list 样式结束 */
+
+    .skills-list li { /* 每一项技能的样式 */
+      margin-bottom: 6px; /* 每条技能之间留 6 像素间距 */
+    } /* .skills-list li 样式结束 */
+
+    .projects-list { /* 项目列表的样式 */
+      list-style: none; /* 去掉默认小圆点 */
+      padding-left: 0; /* 去掉左侧内边距 */
+    } /* .projects-list 样式结束 */
+
+    .projects-list li { /* 每个项目条目的样式 */
+      margin-bottom: 10px; /* 每个项目之间留 10 像素间距 */
+    } /* .projects-list li 样式结束 */
+
+    .projects-list a { /* 项目链接的样式 */
+      color: #007acc; /* 链接颜色设置为蓝色 */
+      text-decoration: none; /* 去掉下划线 */
+    } /* .projects-list a 样式结束 */
+
+    .projects-list a:hover { /* 鼠标悬停在项目链接上的样式 */
+      text-decoration: underline; /* 悬停时显示下划线，增强可点击感 */
+    } /* .projects-list a:hover 样式结束 */
+
+    .footer { /* 页面底部区域的样式 */
+      text-align: center; /* 文本居中对齐 */
+      font-size: 0.85rem; /* 字号稍微小一点 */
+      color: #777; /* 字体颜色为浅灰色 */
+      padding: 20px 0; /* 上下各留 20 像素内边距 */
+    } /* .footer 样式结束 */
+
+    @media (max-width: 600px) { /* 媒体查询：当屏幕宽度小于等于 600 像素时应用的样式 */
+      .header { /* 小屏幕下调整页眉样式 */
+        padding: 30px 15px; /* 减小页眉内边距 */
+      } /* .header 小屏幕样式结束 */
+
+      .section { /* 小屏幕下调整内容区块 */
+        padding: 16px; /* 减小内容区块的内边距 */
+      } /* .section 小屏幕样式结束 */
+    } /* 媒体查询结束 */
+  </style> <!-- 内嵌 CSS 样式结束 -->
+</head> <!-- 文档头部结束 -->
+
+<body> <!-- 页面主体开始 -->
+  <header class="header"> <!-- 页眉区域开始 -->
+    <h1>这里写你的名字</h1> <!-- 显示你的名字作为主标题 -->
+    <p>这里写一句简短的自我介绍，比如：Python & 前端爱好者，正在学习 AI 和药学。</p> <!-- 简短介绍你自己 -->
+  </header> <!-- 页眉区域结束 -->
+
+  <main class="container"> <!-- 页面主要内容容器开始 -->
+
+    <section class="section" id="about"> <!-- 关于我区块开始，id 用于定位 -->
+      <h2>关于我</h2> <!-- 关于我区块标题 -->
+      <p>这里写一点更详细的自我介绍，比如你的学习背景、兴趣方向、正在做什么。</p> <!-- 详细介绍内容 -->
+    </section> <!-- 关于我区块结束 -->
+
+    <section class="section" id="skills"> <!-- 技能区块开始 -->
+      <h2>技能</h2> <!-- 技能区块标题 -->
+      <ul class="skills-list"> <!-- 技能列表开始 -->
+        <li>Python（基础语法，正在学习 Web 开发）</li> <!-- 第一条技能描述 -->
+        <li>前端基础（HTML / CSS / JavaScript）</li> <!-- 第二条技能描述 -->
+        <li>正在学习：AI 基础、药学相关知识、英文阅读</li> <!-- 第三条技能描述 -->
+      </ul> <!-- 技能列表结束 -->
+    </section> <!-- 技能区块结束 -->
+
+    <section class="section" id="projects"> <!-- 项目区块开始 -->
+      <h2>项目展示</h2> <!-- 项目区块标题 -->
+      <ul class="projects-list"> <!-- 项目列表开始 -->
+        <li> <!-- 第一个项目条目开始 -->
+          <strong>项目名称示例：</strong> 一个简单的 Python 小工具 <!-- 项目名称和简介 -->
+          <!-- 如果项目已经放到 GitHub，可以在下面加一个链接 -->
+          <!-- <a href="https://github.com/yourname/your-project" target="_blank">查看代码</a> --> <!-- 项目链接示例（未启用） -->
+        </li> <!-- 第一个项目条目结束 -->
+        <li> <!-- 第二个项目条目开始 -->
+          <strong>前端小页面示例：</strong> 个人信息展示页面 <!-- 第二个项目名称和简介 -->
+        </li> <!-- 第二个项目条目结束 -->
+      </ul> <!-- 项目列表结束 -->
+    </section> <!-- 项目区块结束 -->
+
+    <section class="section" id="comments"> <!-- 留言区块开始 -->
+      <h2>留言给我</h2> <!-- 留言区块标题 -->
+      <p>欢迎给我留言，可以写下你的想法、建议，或者想对我说的话。</p> <!-- 对留言区的简单说明 -->
+
+      <!-- 下面这个 div 是预留的留言组件容器 -->
+      <div id="giscus_container"> <!-- giscus 评论系统容器，用于后续插入评论组件 -->
+        <!-- 等下我们会在这里粘贴 giscus 生成的嵌入代码 --> <!-- 提示后续操作 -->
+      </div> <!-- giscus_container 容器结束 -->
+
+    </section> <!-- 留言区块结束 -->
+
+  </main> <!-- 页面主要内容容器结束 -->
+
+  <footer class="footer"> <!-- 页面底部区域开始 -->
+    <p>© 2025 这里写你的名字 | 本页面用于练习 Python / 前端与个人网站建设</p> <!-- 页脚文字说明 -->
+  </footer> <!-- 页面底部区域结束 -->
+</body> <!-- 页面主体结束 -->
+
+</html> <!-- HTML 文档结束 -->
